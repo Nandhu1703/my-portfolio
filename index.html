@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Animated Bootstrap Portfolio - UDHAYA NANDHINI</title>
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"rel="stylesheet"/>
+  <style>
+    body {
+      background:linear-gradient(to right,rgb(7, 8, 8),rgb(11, 11, 48));
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+    }
+    header {
+      background:rgb(6, 6, 48);
+      box-shadow: 0 2px 8px rgba(189, 18, 117, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1050;
+      animation: fadeInDown 0.8s ease forwards;
+    }
+    .right-img {
+      float:left;
+       margin-left: 10px; /* optional spacing */
+    }
+    .navbar-brand {
+      font-weight: 700;
+      color:white;
+      letter-spacing: 2px;
+      font-size: 1.8rem;
+      user-select: none;
+    }
+    .nav-link {
+      font-weight: 600;
+      color:white;
+      transition: color 0.3s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color:white;
+    }
+
+    /* Hero Section */
+    .hero {
+      background:linear-gradient(to right,rgb(3, 3, 36),rgb(9, 29, 36));
+      color:whitesmoke;                              
+      padding: 7rem 1rem 6rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero h1 {
+      font-weight: 800;
+      font-size: 3.5rem;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeInUp 1s forwards;
+      animation-delay: 0.5s;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeInUp 1s forwards;
+      animation-delay: 0.9s;
+      margin-bottom: 2rem;
+    }
+    .btn-contact {
+      background:linear-gradient(to left,rgba(4, 4, 117, 0.329),rgb(127, 136, 139));
+      color:whitesmoke;
+      font-weight: 700;
+      padding: 0.85rem 3rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 15px rgba(255, 255, 255, 0.6);
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeInUp 1s forwards;
+      animation-delay: 1.3s;
+      transition: all 0.3s ease;
+    }
+    .btn-contact:hover {
+      background:linear-gradient( left to,black,rgb(63, 7, 167));
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* About Section */
+    #about {
+      max-width: 900px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 12px 30px rgba(111, 66, 193, 0.1);
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+      animation-delay: 1.7s;
+      background:linear-gradient(to right,rgb(166, 166, 180),rgb(27, 79, 138));
+    }
+    #about h2 {
+      color:white;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    
+    #about p {
+      font-size: 1.2rem;
+      color:white;
+      line-height: 1.7;
+    }
+
+    /* Skills Section */
+    #skills {
+      max-width: 1100px;
+      margin: 0 auto 5rem;
+      padding: 0 1rem;
+    }
+    #skills h2 {
+      color:white;
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+      animation-delay: 2.1s;
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem 1.5rem;
+    }
+    .skill-item {
+      background:linear-gradient(to left,rgb(170, 161, 161),rgb(10, 54, 90));
+      color:whitesmoke;
+      font-weight: 600;
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      font-size: 1rem;
+      user-select: none;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.6s forwards;
+    }
+    .skill-item:nth-child(1) { animation-delay: 2.3s; }
+    .skill-item:nth-child(2) { animation-delay: 2.5s; }
+    .skill-item:nth-child(3) { animation-delay: 2.7s; }
+    .skill-item:nth-child(4) { animation-delay: 2.9s; }
+    .skill-item:nth-child(5) { animation-delay: 3.1s; }
+    .skill-item:nth-child(6) { animation-delay: 3.3s; }
+    .skill-item:nth-child(7) { animation-delay: 3.5s; }
+    .skill-item:nth-child(8) { animation-delay: 3.7s; }
+    .skill-item:nth-child(9) { animation-delay: 3.9s; }
+    .skill-item:nth-child(10) { animation-delay: 4.1s; }
+
+    /* Projects Section */
+    #projects {
+      max-width: 1100px;
+      margin: 0 auto 5rem;
+      padding: 0 1rem;
+    }
+    #projects h2 {
+      color:white;
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+      animation-delay: 4.5s;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background:white;
+      border-radius: 15px;
+      box-shadow: 0 14px 40px rgba(111, 66, 193, 0.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.8s forwards;
+    }
+    .project-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(111, 66, 193, 0.3);
+    }
+    .project-card:nth-child(1) { animation-delay: 4.8s; }
+    .project-card:nth-child(2) { animation-delay: 5.1s; }
+    .project-card:nth-child(3) { animation-delay: 5.4s; }
+    .project-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .project-content {
+      padding: 1.5rem 1.8rem 2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .project-title {
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+      color: #222;
+    }
+    .project-desc {
+      font-size: 1.05rem;
+      color:darkblue;
+      flex-grow: 1;
+      margin-bottom: 1.2rem;
+    }
+    .project-link {
+      font-weight: 600;
+      color:rgb(14, 14, 82);
+      text-decoration: underline;
+      align-self: flex-start;
+      transition: color 0.3s;
+    }
+    .project-link:hover {
+      color:rgb(16, 16, 83);
+    }
+
+    /* Contact Section */
+    #contact {
+      background:linear-gradient(to left,rgb(27, 27, 37),rgb(7, 7, 24));
+      color:white;
+      text-align: center;
+      padding: 4rem 1rem 5rem;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+      animation-delay: 6s;
+    }
+    #contact h2 {
+      font-size: 2.7rem;
+      margin-bottom: 1.2rem;
+    }
+    #contact p {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    #contact a {
+      color:whitesmoke;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background:rgb(4, 4, 34);
+      color: #ccc;
+      padding: 1.2rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes fadeInDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      #skills .skill-item {
+        font-size: 0.9rem;
+        padding: 0.6rem 1.2rem;
+      }
+      #projects .project-content {
+        padding: 1rem 1rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar navbar-expand-md navbar-light container">
+      <img src="nandhini.jpg" width="150" height="200"class="right-image">
+      <a class="navbar-brand" href="#">UDHAYA NANDHINI</a>
+      <button class="navbar-toggler"type="button"data-bs-toggle="collapse"data-bs-target="#navMenu"aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+     <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+          <li class="nav-item"><a class="nav-link active" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Hi, I'm UDHAYA NANDHINI</h1>
+      <p>Frontend Developer</p>
+      <button class="btn btn-contact" onclick="location.href='#contact'">Contact Me</button>
+    </div>
+  </section>
+
+  <section id="about" class="shadow-lg">
+    <div class="container">
+      <h2>About Me</h2>
+      <p>
+        I am a passionate Frontend Developer with experience building responsive and performant web applications. Skilled in HTML, CSS, JavaScript, and modern frameworks like React and Vue.js. I focus on clean code and great user experiences.
+      </p>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2>Skills & Technologies</h2>
+      <div class="skills-list">
+        <span class="skill-item">HTML5</span>
+        <span class="skill-item">CSS</span>
+        <span class="skill-item">JavaScript (ES6+)</span>
+        <span class="skill-item">React.js</span>
+        <span class="skill-item">bootstrap</span>
+        <span class="skill-item">Git & GitHub</span>
+      
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2>My Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <img class="project-image" src="quotecard.html" alt="Landing Page"/>
+          <div class="project-content">
+            <div class="project-title">quotecard</div>
+            <div class="project-desc">
+              A quotecard page is used for developing quotecard.
+            </div>
+            <a href="#" class="project-link" target="_blank" rel="noopener">View Project</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <img class="project-image" src="restaurant.html" alt="Restaurant Website" />
+          <div class="project-content">
+            <div class="project-title">Restaurant</div>
+            <div class="project-desc">
+              A Restaurant Website is used to seaarch a Restaurant near with me.
+            </div>
+            <a href="#" class="project-link" target="_blank" rel="noopener">View Project</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <img class="project-image" src="E-commerce.html"alt="E-commerce" width="100"/>
+          <div class="project-content">
+            <div class="project-title">E-commerce </div>
+            <div class="project-desc">
+              A simple yet powerful Todo application using Vue.js with local storage and custom animations.
+            </div>
+            <a href="E-commerce.html" class="project-link" target="_blank" rel="noopener">View Project</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2>Get In Touch</h2>
+      <p>I'm currently open to freelance projects and full-time opportunities.</p>
+      <p>Email: <a href="mailto:nandhu17@example.com">youremail@example.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Udhaya Nandhini. All rights reserved.
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
